@@ -24,6 +24,7 @@ jobs:
           npx capacitor-assets generate --android
           sed -i 's#<application#<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx cap sync
+          sed -i 's|name="AppTheme.NoActionBar"[^>]*>|&<item name="android:statusBarColor">#04101f</item><item name="android:navigationBarColor">#04101f</item><item name="android:windowBackground">#04101f</item><item name="android:windowLightStatusBar">false</item>|' android/app/src/main/res/values/styles.xml
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
