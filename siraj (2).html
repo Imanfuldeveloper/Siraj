@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIRAJ</title>
+<meta name="claude:search" content="SIRAJ is a simple Islamic salah tracker. Mark Fajr, Dhuhr, Asr, Maghrib and Isha as completed, watch a five-part progress ring fill, and review the last seven days. Dark blue design.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06203f;--card:#0a2c55;--line:#1d477c;--text:#ffffff;--mute:#a9c1e0;--gold:#3d9bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding:28px 20px 110px}
+h1,h2,.big{font-family:Nunito,system-ui,sans-serif;font-weight:600}
+h1{font-size:2rem;line-height:1.2}
+.sub{color:var(--mute)}
+.ring{position:relative;width:210px;margin:22px auto;border-radius:50%;box-shadow:0 0 70px 4px rgb(61 155 255/var(--glow,0));transition:box-shadow .6s}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round;stroke:var(--line);transition:stroke .3s}
+.ring circle.on{stroke:var(--gold)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:3.4rem;line-height:1.1}
+#msg{text-align:center;margin-bottom:20px;color:var(--gold)}
+.card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.card.done{border-color:var(--gold)}
+.card h2{font-size:1.35rem}
+.card p{font-size:.85rem;color:var(--mute)}
+button{font:600 .9rem Nunito,system-ui,sans-serif;cursor:pointer;color:var(--gold);background:none;border:1px solid var(--gold);border-radius:99px;padding:10px 16px;min-height:44px}
+.done button{background:var(--gold);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.page h1{margin-bottom:6px}
+.page>.sub{margin-bottom:20px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i.tall{width:7px;height:22px;border-radius:4px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:140px;border:0;color:var(--mute)}
+nav button[aria-current]{color:var(--gold);background:var(--bg)}
+#cards .card{justify-content:flex-start;flex-direction:row-reverse;border-radius:16px;padding:8px 14px;margin-bottom:8px}
+#cards .card>div{flex:1}
+#cards h2{font-size:1.2rem;line-height:1.3}
+#cards button{width:44px;height:44px;padding:0;flex:none;font-size:1.2rem}
+#cards .done{border-color:var(--line)}
+.done button{color:#fff}
+#cards button{border-width:2px}
+[data-opt][aria-pressed=true]{background:var(--gold);color:#fff}
+label{display:block;color:var(--mute);font-size:.9rem;margin:12px 0}
+select,input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+details{margin-top:12px;color:var(--mute)}
+#table{margin:16px 0}
+#table .card.next{border-color:var(--gold);border-width:2px}
+.compass{width:240px;margin:8px auto 16px;text-align:center;color:var(--gold)}
+#dial{position:relative;height:240px;border-radius:50%;border:3px solid var(--line);background:var(--card);color:var(--text)}
+.n{position:absolute;top:8px;left:0;right:0}
+#needle{position:absolute;left:calc(50% - 2px);top:44px;width:4px;height:76px;background:var(--gold);transform-origin:50% 100%}
+#needle b{position:absolute;top:-34px;left:-14px;width:32px;font-size:1.6rem}
+#qmsg{text-align:center;margin-bottom:12px}
+#start,#showq{display:block;margin:0 auto 16px}
+#qibla{text-align:center;padding-top:8px}
+#cal .head{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+#cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#cal .grid span{color:var(--mute);font-size:.8rem}
+#cal .grid button{padding:4px 0;border:1px solid transparent;border-radius:10px;color:var(--text)}
+#cal .grid button.sel{border-color:var(--gold)}
+#cal .grid button:disabled{opacity:.35;cursor:default}
+#cal i{display:block;width:8px;height:8px;margin:2px auto;border-radius:50%;border:1px solid var(--mute)}
+#cal i.on{background:var(--gold);border-color:var(--gold)}
+.info{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:12px}
+.info .yes{color:var(--gold)}
+[hidden]{display:none!important}
+body{background:none}
+html{background:#04101f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffe7a8' d='M38 4a28 28 0 1 0 22 45A24 24 0 0 1 38 4z'/%3E%3C/svg%3E") right 14px top calc(10px + env(safe-area-inset-top,0px))/48px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMax slice'%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23030c22'/%3E%3Cstop offset='.6' stop-color='%230d3270'/%3E%3Cstop offset='1' stop-color='%232b6cb0'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23s)' d='M0 0h390v844H0z'/%3E%3Cpath stroke='%23fff' stroke-width='2.4' stroke-linecap='round' d='M30 60h0M90 130h0M150 40h0M210 100h0M270 180h0M360 210h0M50 260h0M180 230h0M330 330h0M110 370h0M250 420h0M20 470h0M370 500h0M160 540h0M300 70h0'/%3E%3Cpath fill='%230a2754' d='M0 720Q90 680 180 715T390 700V844H0z'/%3E%3Cpath fill='%23040f26' d='M0 790Q100 720 210 775T390 750V844H0z'/%3E%3C/svg%3E") center bottom/cover}
+.card,.info,#dial,nav,main button,select,input{background:linear-gradient(145deg,rgb(255 255 255/.15),rgb(255 255 255/.04));border:1px solid rgb(255 255 255/.22);box-shadow:inset 0 1px 1px rgb(255 255 255/.35),inset 0 -1px 1px rgb(255 255 255/.08),0 8px 22px rgb(0 0 0/.28);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+main button{color:#d6e8ff}
+main button:active,nav button:active{transform:scale(.94)}
+select option{background:#0a2c55}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:40px}
+nav button[aria-current]{background:rgb(255 255 255/.18);box-shadow:inset 0 1px 1px rgb(255 255 255/.45)}
+.done button,[data-opt][aria-pressed=true]{background:linear-gradient(145deg,#6ab6ff,#2578dc)}
+#cal .grid button{box-shadow:inset 0 1px 1px rgb(255 255 255/.2)}
+.ring circle.fill{animation:draw 1s ease-in-out}
+@keyframes draw{from{stroke-dasharray:0 600}}
+@media (prefers-reduced-motion:reduce){.ring circle.fill{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <h1>Assalamu Alaikum</h1>
+  <p class="sub" id="date"></p>
+  <div class="ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true" id="arcs"></svg>
+    <div aria-live="polite"><span class="big" id="count">0/5</span><span class="sub">prayers today</span></div>
+  </div>
+  <p id="msg"></p>
+  <div id="cards"></div>
+  <h2 style="margin-top:20px">Streak calendar</h2>
+  <p class="sub" id="streak"></p>
+  <div id="cal"></div>
+  <div id="detail" aria-live="polite"></div>
+</section>
+<section id="history" class="page" hidden>
+  <h1>History</h1>
+  <p class="sub">Blue dots are completed prayers. Tall lines are Tahajjud and Luha.</p>
+    <h2 style="margin:0 0 10px">Last 7 days</h2>
+  <div id="days"></div>
+</section>
+<section id="times" class="page" hidden>
+  <h1>Prayer times</h1>
+  <p class="sub" id="where"></p>
+  <label>City<select id="city"></select></label>
+  <button id="gps">Use my location</button>
+  <details><summary>Enter coordinates</summary>
+    <label>Latitude<input id="lat" inputmode="decimal"></label>
+    <label>Longitude<input id="lng" inputmode="decimal"></label>
+    <button id="manual">Show times</button>
+  </details>
+  <label>Calculation method<select id="method"></select></label>
+  <label>Asr time<select id="asr"><option value="1">Standard (Shafi’i, Maliki, Hanbali)</option><option value="2">Hanafi</option></select></label>
+  <div id="table"></div>
+  <p class="sub">Calculated times. Your local mosque may differ by a few minutes.</p>
+  <button id="showq" aria-expanded="false">Show Qibla compass</button>
+  <div id="qibla" hidden>
+  <p class="sub" id="qwhere"></p>
+  <div class="compass"><div class="top">▲</div><div id="dial"><span class="n">N</span><div id="needle"><b>🕋</b></div></div></div>
+  <p id="qmsg" aria-live="polite"></p>
+  <button id="start">Start compass</button>
+  <p class="sub">Hold the phone flat, away from metal and magnets. Move it in a figure 8 if it seems wrong.</p>
+  </div>
+</section>
+<section id="settings" class="page" hidden>
+  <h1>Settings</h1>
+  <p class="sub">Your progress is saved only in this browser.</p>
+  <div class="card"><div><h2>Tahajjud</h2><p>Show this optional prayer</p></div><button data-opt="Tahajjud" aria-label="Tahajjud">Off</button></div>
+  <div class="card"><div><h2>Luha</h2><p>Show this optional prayer</p></div><button data-opt="Luha" aria-label="Luha">Off</button></div>
+  <div class="card"><div><h2>Today</h2><p>Unmark today’s prayers</p></div><button data-clear="today">Reset</button></div>
+  <div class="card"><div><h2>All history</h2><p>Delete every saved day</p></div><button data-clear="all">Delete</button></div>
+</section>
+</main>
+<nav aria-label="Main">
+  <button data-tab="home" aria-current="page">Home</button>
+  <button data-tab="times">Times</button>
+  <button data-tab="history">History</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+<script>
+const P=[['Fajr','Dawn'],['Dhuhr','Midday'],['Asr','Afternoon'],['Maghrib','Just after sunset'],['Isha','Night']];
+const $=id=>document.getElementById(id);
+let opt={};
+try{opt=JSON.parse(localStorage.getItem('siraj-opt'))||{}}catch(e){}
+const five=list=>list.filter(x=>P.some(p=>p[0]===x)).length;
+let data={};
+try{data=JSON.parse(localStorage.getItem('siraj'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('siraj',JSON.stringify(data))}catch(e){}};
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o);
+let rec={},mon=0,pick='';
+try{rec=JSON.parse(localStorage.getItem('siraj-on'))||{}}catch(e){}
+function calendar(now){
+  rec[key(now)]={Tahajjud:!!opt.Tahajjud,Luha:!!opt.Luha};
+  try{localStorage.setItem('siraj-on',JSON.stringify(rec))}catch(e){}
+  const first=new Date(now.getFullYear(),now.getMonth()+mon,1), y=first.getFullYear(), m=first.getMonth();
+  const full=d=>five(data[key(d)]||[])===5;
+  let run=0;const d=new Date(now);if(!full(d))d.setDate(d.getDate()-1);
+  while(full(d)){run++;d.setDate(d.getDate()-1)}
+  $('streak').textContent='Current streak: '+run+(run===1?' day':' days')+'. Tap a date for details.';
+  let h=`<div class="head"><button data-mon="-1" aria-label="Previous month">‹</button><strong>${fmt(first,{month:'long',year:'numeric'})}</strong><button data-mon="1" aria-label="Next month">›</button></div><div class="grid">`;
+  h+=['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7);
+  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+    const day=new Date(y,m,i), k=key(day), ok=full(day);
+    h+=`<button data-day="${k}" class="${k===pick?'sel':''}" ${day>now?'disabled':''} aria-label="${i}, ${ok?'all five completed':'not all completed'}">${i}<i class="${ok?'on':''}"></i></button>`;
+  }
+  $('cal').innerHTML=h+'</div>';
+  if(!pick){$('detail').innerHTML='';return}
+  const [a,b,c]=pick.split('-').map(Number), done=data[pick]||[], was=rec[pick]||{};
+  const line=n=>`<p class="${done.includes(n)?'yes':'no'}">${done.includes(n)?'✓':'✗'} ${n}: ${done.includes(n)?'done':'missed'}</p>`;
+  const extra=['Tahajjud','Luha'].filter(n=>was[n]||done.includes(n));
+  $('detail').innerHTML=`<div class="info"><strong>${fmt(new Date(a,b-1,c),{day:'numeric',month:'long',year:'numeric'})}</strong>${P.map(p=>line(p[0])).join('')}${extra.length?'<p class="sub">Optional</p>'+extra.map(line).join(''):''}</div>`;
+}
+function render(){
+  const now=new Date(), today=data[key(now)]||[], n=five(today), C=2*Math.PI*88;
+  calendar(now);
+  $('date').textContent=fmt(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('count').textContent=n+'/5';
+  document.querySelector('.ring').style.setProperty('--glow',n*.09);
+  $('msg').textContent=n==0?'Tap a circle after you pray.':n==5?'All five completed today. Alhamdulillah.':(5-n)+(n==4?' prayer':' prayers')+' left today.';
+  $('arcs').innerHTML=P.map((p,i)=>{const c=`cx="100" cy="100" r="88" stroke-dasharray="${C/5-20} ${C}" stroke-dashoffset="${-(i*C/5+10)}"`;return `<circle ${c}/>`+(today.includes(p[0])?`<circle class="on${fresh===p[0]?' fill':''}" ${c}/>`:'')}).join('');
+  const shown=[...P];
+  if(opt.Luha)shown.splice(1,0,['Luha','Optional, morning']);
+  if(opt.Tahajjud)shown.unshift(['Tahajjud','Optional, late night']);
+  document.querySelectorAll('[data-opt]').forEach(b=>{const on=!!opt[b.dataset.opt];b.textContent=on?'On':'Off';b.setAttribute('aria-pressed',on)});
+  $('cards').innerHTML=shown.map(([name,when])=>{const on=today.includes(name);return `<div class="card${on?' done':''}"><div><h2>${name}</h2><p>${when}</p></div><button data-prayer="${name}" aria-pressed="${on}" aria-label="${name} completed">${on?'✓':''}</button></div>`}).join('');
+  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),c=(data[key(d)]||[]);return `<div class="card"><div><h2>${i==0?'Today':fmt(d,{weekday:'long'})}</h2><p>${fmt(d,{day:'numeric',month:'short'})}, ${five(c)} of 5</p></div><div class="dots" aria-hidden="true">${shown.map(p=>`<i class="${P.includes(p)?'':'tall '}${c.includes(p[0])?'on':''}"></i>`).join('')}</div></div>`}).join('');
+}
+let fresh='';
+function toggle(prayer){
+  const k=key(new Date()), list=data[k]||[];
+  data[k]=list.includes(prayer)?list.filter(x=>x!==prayer):[...list,prayer];
+  save();fresh=data[k].includes(prayer)?prayer:'';render();fresh='';
+}
+let armed=null,label='';
+const disarm=()=>{if(armed){armed.textContent=label;armed=null}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b!==armed)disarm();
+  const {prayer,tab,clear}=b.dataset;
+  if(b.dataset.mon){mon+=+b.dataset.mon;pick='';render()}
+  if(b.dataset.day){pick=b.dataset.day;render();$('detail').scrollIntoView({block:'nearest'})}
+  const o=b.dataset.opt;
+  if(o){opt[o]=!opt[o];try{localStorage.setItem('siraj-opt',JSON.stringify(opt))}catch(e){}render()}
+  if(prayer)toggle(prayer);
+  if(tab){
+    ['home','times','history','settings'].forEach(id=>$(id).hidden=id!==tab);
+    document.querySelectorAll('[data-tab]').forEach(t=>t===b?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
+    render();scrollTo(0,0);
+  }
+  if(clear){
+    if(armed!==b){armed=b;label=b.textContent;b.textContent='Tap to confirm';return}
+    if(clear==='all'){data={};rec={}}else delete data[key(new Date())];
+    save();render();armed=null;b.textContent='Done';setTimeout(()=>b.textContent=label,1500);
+  }
+});
+const CITIES=[['Colombo',6.93,79.86,'Asia/Colombo'],['Galle',6.05,80.22,'Asia/Colombo'],['Jaffna',9.66,80.01,'Asia/Colombo'],['Trincomalee',8.57,81.23,'Asia/Colombo']];
+CITIES.push(..."Riyadh, Saudi Arabia|24.71|46.68|Asia/Riyadh;Makkah, Saudi Arabia|21.39|39.86|Asia/Riyadh;Madinah, Saudi Arabia|24.47|39.61|Asia/Riyadh;Jeddah, Saudi Arabia|21.49|39.19|Asia/Riyadh;Dammam, Saudi Arabia|26.43|50.1|Asia/Riyadh;Khobar, Saudi Arabia|26.28|50.21|Asia/Riyadh;Taif, Saudi Arabia|21.27|40.42|Asia/Riyadh;Tabuk, Saudi Arabia|28.38|36.57|Asia/Riyadh;Buraydah, Saudi Arabia|26.33|43.97|Asia/Riyadh;Abha, Saudi Arabia|18.22|42.5|Asia/Riyadh;Khamis Mushait, Saudi Arabia|18.3|42.73|Asia/Riyadh;Hail, Saudi Arabia|27.51|41.72|Asia/Riyadh;Jazan, Saudi Arabia|16.89|42.55|Asia/Riyadh;Najran, Saudi Arabia|17.49|44.13|Asia/Riyadh;Al Ahsa, Saudi Arabia|25.38|49.59|Asia/Riyadh;Jubail, Saudi Arabia|27|49.66|Asia/Riyadh;Yanbu, Saudi Arabia|24.09|38.06|Asia/Riyadh;Kabul, Afghanistan|34.5|69.2|Asia/Kabul;Tirana, Albania|41.3|19.8|Europe/Tirane;Algiers, Algeria|36.8|3.1|Africa/Algiers;Andorra la Vella, Andorra|42.5|1.5|Europe/Andorra;Luanda, Angola|-8.8|13.2|Africa/Luanda;St Johns, Antigua and Barbuda|17.1|-61.8|America/Antigua;Buenos Aires, Argentina|-34.6|-58.4|America/Argentina/Buenos_Aires;Yerevan, Armenia|40.2|44.5|Asia/Yerevan;Canberra, Australia|-35.3|149.1|Australia/Sydney;Vienna, Austria|48.2|16.4|Europe/Vienna;Baku, Azerbaijan|40.4|49.9|Asia/Baku;Nassau, Bahamas|25|-77.4|America/Nassau;Manama, Bahrain|26.2|50.6|Asia/Bahrain;Dhaka, Bangladesh|23.8|90.4|Asia/Dhaka;Bridgetown, Barbados|13.1|-59.6|America/Barbados;Minsk, Belarus|53.9|27.6|Europe/Minsk;Brussels, Belgium|50.8|4.4|Europe/Brussels;Belmopan, Belize|17.3|-88.8|America/Belize;Porto-Novo, Benin|6.5|2.6|Africa/Porto-Novo;Thimphu, Bhutan|27.5|89.6|Asia/Thimphu;La Paz, Bolivia|-16.5|-68.1|America/La_Paz;Sarajevo, Bosnia and Herzegovina|43.9|18.4|Europe/Sarajevo;Gaborone, Botswana|-24.7|25.9|Africa/Gaborone;Brasilia, Brazil|-15.8|-47.9|America/Sao_Paulo;Bandar Seri Begawan, Brunei|4.9|114.9|Asia/Brunei;Sofia, Bulgaria|42.7|23.3|Europe/Sofia;Ouagadougou, Burkina Faso|12.4|-1.5|Africa/Ouagadougou;Gitega, Burundi|-3.4|29.9|Africa/Bujumbura;Phnom Penh, Cambodia|11.6|104.9|Asia/Phnom_Penh;Yaounde, Cameroon|3.9|11.5|Africa/Douala;Ottawa, Canada|45.4|-75.7|America/Toronto;Praia, Cape Verde|14.9|-23.5|Atlantic/Cape_Verde;Bangui, Central African Republic|4.4|18.6|Africa/Bangui;N'Djamena, Chad|12.1|15|Africa/Ndjamena;Santiago, Chile|-33.4|-70.7|America/Santiago;Beijing, China|39.9|116.4|Asia/Shanghai;Bogota, Colombia|4.7|-74.1|America/Bogota;Moroni, Comoros|-11.7|43.3|Indian/Comoro;Brazzaville, Congo|-4.3|15.3|Africa/Brazzaville;Kinshasa, DR Congo|-4.3|15.3|Africa/Kinshasa;San Jose, Costa Rica|9.9|-84.1|America/Costa_Rica;Zagreb, Croatia|45.8|16|Europe/Zagreb;Havana, Cuba|23.1|-82.4|America/Havana;Nicosia, Cyprus|35.2|33.4|Asia/Nicosia;Prague, Czechia|50.1|14.4|Europe/Prague;Copenhagen, Denmark|55.7|12.6|Europe/Copenhagen;Djibouti, Djibouti|11.6|43.1|Africa/Djibouti;Roseau, Dominica|15.3|-61.4|America/Dominica;Santo Domingo, Dominican Republic|18.5|-69.9|America/Santo_Domingo;Quito, Ecuador|-0.2|-78.5|America/Guayaquil;Cairo, Egypt|30|31.2|Africa/Cairo;San Salvador, El Salvador|13.7|-89.2|America/El_Salvador;Malabo, Equatorial Guinea|3.8|8.8|Africa/Malabo;Asmara, Eritrea|15.3|38.9|Africa/Asmara;Tallinn, Estonia|59.4|24.8|Europe/Tallinn;Mbabane, Eswatini|-26.3|31.1|Africa/Mbabane;Addis Ababa, Ethiopia|9|38.7|Africa/Addis_Ababa;Suva, Fiji|-18.1|178.4|Pacific/Fiji;Helsinki, Finland|60.2|24.9|Europe/Helsinki;Paris, France|48.9|2.4|Europe/Paris;Libreville, Gabon|0.4|9.5|Africa/Libreville;Banjul, Gambia|13.5|-16.6|Africa/Banjul;Tbilisi, Georgia|41.7|44.8|Asia/Tbilisi;Berlin, Germany|52.5|13.4|Europe/Berlin;Accra, Ghana|5.6|-0.2|Africa/Accra;Athens, Greece|38|23.7|Europe/Athens;St Georges, Grenada|12.1|-61.7|America/Grenada;Guatemala City, Guatemala|14.6|-90.5|America/Guatemala;Conakry, Guinea|9.6|-13.6|Africa/Conakry;Bissau, Guinea-Bissau|11.9|-15.6|Africa/Bissau;Georgetown, Guyana|6.8|-58.2|America/Guyana;Port-au-Prince, Haiti|18.5|-72.3|America/Port-au-Prince;Tegucigalpa, Honduras|14.1|-87.2|America/Tegucigalpa;Budapest, Hungary|47.5|19|Europe/Budapest;Reykjavik, Iceland|64.1|-21.9|Atlantic/Reykjavik;New Delhi, India|28.6|77.2|Asia/Kolkata;Jakarta, Indonesia|-6.2|106.8|Asia/Jakarta;Tehran, Iran|35.7|51.4|Asia/Tehran;Baghdad, Iraq|33.3|44.4|Asia/Baghdad;Dublin, Ireland|53.3|-6.3|Europe/Dublin;Rome, Italy|41.9|12.5|Europe/Rome;Yamoussoukro, Ivory Coast|6.8|-5.3|Africa/Abidjan;Kingston, Jamaica|18|-76.8|America/Jamaica;Tokyo, Japan|35.7|139.7|Asia/Tokyo;Amman, Jordan|31.9|35.9|Asia/Amman;Astana, Kazakhstan|51.2|71.4|Asia/Almaty;Nairobi, Kenya|-1.3|36.8|Africa/Nairobi;Tarawa, Kiribati|1.3|173|Pacific/Tarawa;Pristina, Kosovo|42.7|21.2|Europe/Belgrade;Kuwait City, Kuwait|29.4|48|Asia/Kuwait;Bishkek, Kyrgyzstan|42.9|74.6|Asia/Bishkek;Vientiane, Laos|18|102.6|Asia/Vientiane;Riga, Latvia|56.9|24.1|Europe/Riga;Beirut, Lebanon|33.9|35.5|Asia/Beirut;Maseru, Lesotho|-29.3|27.5|Africa/Maseru;Monrovia, Liberia|6.3|-10.8|Africa/Monrovia;Tripoli, Libya|32.9|13.2|Africa/Tripoli;Vaduz, Liechtenstein|47.1|9.5|Europe/Vaduz;Vilnius, Lithuania|54.7|25.3|Europe/Vilnius;Luxembourg, Luxembourg|49.6|6.1|Europe/Luxembourg;Antananarivo, Madagascar|-18.9|47.5|Indian/Antananarivo;Lilongwe, Malawi|-14|33.8|Africa/Blantyre;Kuala Lumpur, Malaysia|3.1|101.7|Asia/Kuala_Lumpur;Male, Maldives|4.2|73.5|Indian/Maldives;Bamako, Mali|12.6|-8|Africa/Bamako;Valletta, Malta|35.9|14.5|Europe/Malta;Majuro, Marshall Islands|7.1|171.4|Pacific/Majuro;Nouakchott, Mauritania|18.1|-16|Africa/Nouakchott;Port Louis, Mauritius|-20.2|57.5|Indian/Mauritius;Mexico City, Mexico|19.4|-99.1|America/Mexico_City;Palikir, Micronesia|6.9|158.2|Pacific/Pohnpei;Chisinau, Moldova|47|28.9|Europe/Chisinau;Monaco, Monaco|43.7|7.4|Europe/Monaco;Ulaanbaatar, Mongolia|47.9|106.9|Asia/Ulaanbaatar;Podgorica, Montenegro|42.4|19.3|Europe/Podgorica;Rabat, Morocco|34|-6.8|Africa/Casablanca;Maputo, Mozambique|-26|32.6|Africa/Maputo;Naypyidaw, Myanmar|19.8|96.1|Asia/Yangon;Windhoek, Namibia|-22.6|17.1|Africa/Windhoek;Yaren, Nauru|-0.5|166.9|Pacific/Nauru;Kathmandu, Nepal|27.7|85.3|Asia/Kathmandu;Amsterdam, Netherlands|52.4|4.9|Europe/Amsterdam;Wellington, New Zealand|-41.3|174.8|Pacific/Auckland;Managua, Nicaragua|12.1|-86.3|America/Managua;Niamey, Niger|13.5|2.1|Africa/Niamey;Abuja, Nigeria|9.1|7.5|Africa/Lagos;Pyongyang, North Korea|39|125.8|Asia/Pyongyang;Skopje, North Macedonia|42|21.4|Europe/Skopje;Oslo, Norway|59.9|10.8|Europe/Oslo;Muscat, Oman|23.6|58.4|Asia/Muscat;Islamabad, Pakistan|33.7|73|Asia/Karachi;Ngerulmud, Palau|7.5|134.6|Pacific/Palau;Jerusalem, Palestine|31.8|35.2|Asia/Hebron;Panama City, Panama|9|-79.5|America/Panama;Port Moresby, Papua New Guinea|-9.4|147.2|Pacific/Port_Moresby;Asuncion, Paraguay|-25.3|-57.6|America/Asuncion;Lima, Peru|-12|-77|America/Lima;Manila, Philippines|14.6|121|Asia/Manila;Warsaw, Poland|52.2|21|Europe/Warsaw;Lisbon, Portugal|38.7|-9.1|Europe/Lisbon;Doha, Qatar|25.3|51.5|Asia/Qatar;Bucharest, Romania|44.4|26.1|Europe/Bucharest;Moscow, Russia|55.8|37.6|Europe/Moscow;Kigali, Rwanda|-1.9|30.1|Africa/Kigali;Basseterre, Saint Kitts and Nevis|17.3|-62.7|America/St_Kitts;Castries, Saint Lucia|14|-61|America/St_Lucia;Kingstown, Saint Vincent|13.2|-61.2|America/St_Vincent;Apia, Samoa|-13.8|-171.8|Pacific/Apia;San Marino, San Marino|43.9|12.4|Europe/San_Marino;Sao Tome, Sao Tome and Principe|0.3|6.7|Africa/Sao_Tome;Dakar, Senegal|14.7|-17.5|Africa/Dakar;Belgrade, Serbia|44.8|20.5|Europe/Belgrade;Victoria, Seychelles|-4.6|55.5|Indian/Mahe;Freetown, Sierra Leone|8.5|-13.2|Africa/Freetown;Singapore, Singapore|1.35|103.8|Asia/Singapore;Bratislava, Slovakia|48.1|17.1|Europe/Bratislava;Ljubljana, Slovenia|46.1|14.5|Europe/Ljubljana;Honiara, Solomon Islands|-9.4|160|Pacific/Guadalcanal;Mogadishu, Somalia|2|45.3|Africa/Mogadishu;Pretoria, South Africa|-25.7|28.2|Africa/Johannesburg;Seoul, South Korea|37.6|127|Asia/Seoul;Juba, South Sudan|4.9|31.6|Africa/Juba;Madrid, Spain|40.4|-3.7|Europe/Madrid;Khartoum, Sudan|15.5|32.6|Africa/Khartoum;Paramaribo, Suriname|5.9|-55.2|America/Paramaribo;Stockholm, Sweden|59.3|18.1|Europe/Stockholm;Bern, Switzerland|46.9|7.4|Europe/Zurich;Damascus, Syria|33.5|36.3|Asia/Damascus;Taipei, Taiwan|25|121.6|Asia/Taipei;Dushanbe, Tajikistan|38.6|68.8|Asia/Dushanbe;Dodoma, Tanzania|-6.2|35.7|Africa/Dar_es_Salaam;Bangkok, Thailand|13.8|100.5|Asia/Bangkok;Dili, Timor-Leste|-8.6|125.6|Asia/Dili;Lome, Togo|6.1|1.2|Africa/Lome;Nukualofa, Tonga|-21.1|-175.2|Pacific/Tongatapu;Port of Spain, Trinidad and Tobago|10.7|-61.5|America/Port_of_Spain;Tunis, Tunisia|36.8|10.2|Africa/Tunis;Ankara, Turkey|39.9|32.9|Europe/Istanbul;Ashgabat, Turkmenistan|38|58.4|Asia/Ashgabat;Funafuti, Tuvalu|-8.5|179.2|Pacific/Funafuti;Kampala, Uganda|0.3|32.6|Africa/Kampala;Kyiv, Ukraine|50.5|30.5|Europe/Kiev;Abu Dhabi, United Arab Emirates|24.5|54.4|Asia/Dubai;London, United Kingdom|51.5|-0.1|Europe/London;Washington DC, United States|38.9|-77|America/New_York;Montevideo, Uruguay|-34.9|-56.2|America/Montevideo;Tashkent, Uzbekistan|41.3|69.2|Asia/Tashkent;Port Vila, Vanuatu|-17.7|168.3|Pacific/Efate;Vatican City, Vatican City|41.9|12.45|Europe/Vatican;Caracas, Venezuela|10.5|-66.9|America/Caracas;Hanoi, Vietnam|21|105.8|Asia/Ho_Chi_Minh;Sanaa, Yemen|15.4|44.2|Asia/Aden;Lusaka, Zambia|-15.4|28.3|Africa/Lusaka;Harare, Zimbabwe|-17.8|31|Africa/Harare".split(";").map(x=>{const [n,a,o,z]=x.split("|");return [n,+a,+o,z]}));
+CITIES.sort((a,b)=>a[0].localeCompare(b[0]));
+const METHODS=[['Muslim World League',18,17],['Karachi',18,18],['Umm al-Qura (Makkah)',18.5,0],['Egypt',19.5,17.5],['North America (ISNA)',15,15],['Singapore',20,18],['Sri Lanka (matched to ACJU)',18.2,19.8,[-6.1,.8,2,1.5,1.8,-6.7]]];
+let place=null,pref={method:0,asr:1};
+try{const s=JSON.parse(localStorage.getItem('siraj-place'));if(s){place=s.place;pref=s.pref}}catch(e){}
+const keep=()=>{try{localStorage.setItem('siraj-place',JSON.stringify({place,pref}))}catch(e){}};
+$('city').innerHTML='<option value="">Choose a city</option>'+CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+$('method').innerHTML=METHODS.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
+$('method').value=pref.method;$('asr').value=pref.asr;
+function times(){
+  if(!place){$('where').textContent='Choose your city or use your location.';$('table').innerHTML='';return}
+  const {name,lat,lng,tz}=place, real=new Date();
+  const inZone=z=>new Date(real.toLocaleString('en-US',{timeZone:z}));
+  const now=tz?inZone(tz):real;
+  const off=tz?(now-inZone('UTC'))/36e5:-real.getTimezoneOffset()/60;
+  const r=Math.PI/180, sin=x=>Math.sin(x*r), cos=x=>Math.cos(x*r);
+  const n=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12)/864e5-10957.5-lng/360;
+  const g=357.529+.98560028*n, q=280.459+.98564736*n, L=q+1.915*sin(g)+.02*sin(2*g), e=23.439-.00000036*n;
+  const RA=Math.atan2(cos(e)*sin(L),cos(L))/r/15, dec=Math.asin(sin(e)*sin(L))/r;
+  const noon=12+off-lng/15-(((q/15-RA)%24+36)%24-12);
+  const H=a=>Math.acos((-sin(a)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/r/15;
+  const [,fa,ia,adj=[0,0,0,0,0,0]]=METHODS[pref.method];
+  const asrAlt=Math.atan(1/(pref.asr+Math.tan(Math.abs(lat-dec)*r)))/r;
+  const set=noon+H(.833);
+  const rows=[['Fajr',noon-H(fa)],['Sunrise',noon-H(.833)],['Dhuhr',noon],['Asr',noon+H(-asrAlt)],['Maghrib',set],['Isha',ia?noon+H(ia):set+1.5]].map((x,i)=>[x[0],x[1]+adj[i]/60]);
+  const cur=now.getHours()+now.getMinutes()/60, next=rows.find(x=>x[0]!=='Sunrise'&&x[1]>cur);
+  const show=h=>{if(!isFinite(h))return '—';const m=((Math.round(h*60)%1440)+1440)%1440;return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' am':' pm')};
+  $('where').textContent=name+', '+fmt(now,{weekday:'long',day:'numeric',month:'long'});
+  $('table').innerHTML=rows.map(x=>`<div class="card${x===next?' next':''}"><div><h2>${x[0]}</h2>${x===next?'<p>Next prayer</p>':''}</div><strong>${show(x[1])}</strong></div>`).join('');
+}
+let heading=null;
+function qibla(){
+  if(!place){$('qwhere').textContent='First choose your city or location above.';$('needle').hidden=true;$('qmsg').textContent='';return}
+  const r=Math.PI/180, a=place.lat*r, k=21.4225*r, d=(39.8262-place.lng)*r;
+  const b=(Math.atan2(Math.sin(d),Math.cos(a)*Math.tan(k)-Math.sin(a)*Math.cos(d))/r+360)%360;
+  $('qwhere').textContent='From '+place.name;
+  $('needle').hidden=false;
+  $('needle').style.transform=`rotate(${b}deg)`;
+  $('dial').style.transform=`rotate(${-(heading||0)}deg)`;
+  const diff=heading===null?null:((b-heading+540)%360)-180;
+  $('qmsg').textContent='Qibla is '+Math.round(b)+'° from north.'+(diff===null?'':Math.abs(diff)<5?' You are facing the Qibla.':' Turn '+(diff>0?'right':'left')+'.');
+}
+function orient(e){
+  let h=e.webkitCompassHeading;
+  if(h===undefined){if(!e.absolute||e.alpha===null)return;h=360-e.alpha}
+  heading=(h+((screen.orientation&&screen.orientation.angle)||0))%360;
+  $('start').hidden=true;qibla();
+}
+$('start').onclick=async()=>{
+  const none=()=>{if(heading===null)$('qmsg').textContent+=' Live compass isn’t available here. Open this page in your phone’s browser, or use a real compass with the angle above.'};
+  qibla();
+  if(!place)return;
+  try{
+    const p=window.claude&&window.claude.use&&await window.claude.use('permissions');
+    if(p)await p.request(['motion']);
+    if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();
+  }catch(e){}
+  addEventListener('deviceorientationabsolute',orient);
+  addEventListener('deviceorientation',orient);
+  setTimeout(none,1500);
+};
+$('showq').onclick=()=>{
+  const open=$('qibla').hidden;
+  $('qibla').hidden=!open;
+  $('showq').setAttribute('aria-expanded',open);
+  $('showq').textContent=open?'Hide Qibla compass':'Show Qibla compass';
+  if(open){qibla();$('qibla').scrollIntoView({behavior:'smooth'})}
+};
+const isSL=p=>p.lat>5.8&&p.lat<10&&p.lng>79.4&&p.lng<82;
+const use=p=>{place=p;pref.sl=1;if(isSL(p))pref.method=6;else if(pref.method===6)pref.method=0;$('method').value=pref.method;keep();times();qibla()};
+if(place&&!pref.sl&&isSL(place))use(place);
+$('city').onchange=e=>{const c=CITIES[e.target.value];if(c)use({name:c[0],lat:c[1],lng:c[2],tz:c[3]})};
+$('method').onchange=$('asr').onchange=()=>{pref={method:+$('method').value,asr:+$('asr').value,sl:1};keep();times()};
+$('manual').onclick=()=>{const a=parseFloat($('lat').value),o=parseFloat($('lng').value);if(Math.abs(a)<=90&&Math.abs(o)<=180){$('city').value='';use({name:'Your coordinates',lat:a,lng:o})}else $('where').textContent='Enter a latitude from -90 to 90 and a longitude from -180 to 180.'};
+$('gps').onclick=()=>{
+  const fail=()=>$('where').textContent='Location isn’t available here. Choose a city or enter coordinates.';
+  if(!navigator.geolocation)return fail();
+  $('where').textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(p=>{$('city').value='';use({name:'Your location',lat:p.coords.latitude,lng:p.coords.longitude})},fail,{timeout:10000});
+};
+times();
+setInterval(times,60000);
+document.addEventListener('visibilitychange',times);
+document.addEventListener('visibilitychange',render);
+setInterval(()=>{if($('date').textContent!==fmt(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))render()},60000);
+render();
+</script>
+</body>
+</html>
