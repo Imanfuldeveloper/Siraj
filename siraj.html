@@ -85,9 +85,52 @@ nav button[aria-current]{background:rgb(255 255 255/.18);box-shadow:inset 0 1px 
 @keyframes draw{from{stroke-dasharray:0 600}}
 @media (prefers-reduced-motion:reduce){.ring circle.fill{animation:none}}
 *{-webkit-tap-highlight-color:transparent}
+#ob{position:fixed;inset:0;z-index:50;background:#06183a;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);text-align:center}
+#ob button{border:0;border-radius:14px;min-height:48px;padding:10px 20px;font-size:1rem;background:#8cc8ff;color:#06183a}
+#ob #skip{align-self:flex-end;background:none;color:#8cc8ff;margin:8px}
+#track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#track::-webkit-scrollbar{display:none}
+#track section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:8px 28px}
+#track section>:first-child{margin-top:auto}
+#track section>:last-child{margin-bottom:auto}
+#track svg{width:min(70%,260px);flex:none;margin-bottom:28px;fill:none;stroke:#8cc8ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#track h2{font-size:1.7rem;line-height:1.25;margin-bottom:10px}
+#track p{color:#8cc8ff}
+#pips{display:flex;justify-content:center;gap:8px;margin:16px}
+#pips i{width:8px;height:8px;border-radius:8px;background:#fff}
+#pips i.on{width:24px;background:#8cc8ff}
+#ob #next,#ob #guest{margin:0 24px 20px}
+#ob #soon{background:#06183a;border:1px solid #8cc8ff;color:#8cc8ff;width:100%;margin-top:24px}
+#track section{padding:0 0 8px}
+#track section>.ph{width:100%;height:52vh;flex:none;margin:0 0 16px;background:linear-gradient(transparent 55%,#06183a),var(--p) center/cover}
+#track h2,#track p{padding:0 28px}
+#ob{padding-top:0}
+#ob #skip{position:absolute;z-index:1;right:12px;top:calc(12px + env(safe-area-inset-top,0px));margin:0;min-height:40px;background:#06183a;color:#fff}
+#track section{scrollbar-width:none}
+#track section::-webkit-scrollbar{display:none}
+#track section>.ph{height:60vh}
+#track h2::before{content:"";display:block;position:relative;width:92px;height:92px;margin:-116px auto 18px;border-radius:50%;border:2px solid #8cc8ff;background:#06183a var(--ic) center/62% no-repeat}
+#track section:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%238cc8ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 7-8M6 26l4 4 7-8M6 40l4 4 7-8M24 12h18M24 26h18M24 40h18'/%3E%3C/svg%3E")}
+#track section:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%238cc8ff' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='20'/%3E%3Cpath d='M4 24h40M8 13h32M8 35h32'/%3E%3C/svg%3E")}
+#track section:nth-child(3){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%238cc8ff' stroke-width='3' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='21'/%3E%3Cpath d='M24 5v5M24 38v5M5 24h5M38 24h5'/%3E%3Cpath d='M33 15l-6 12-12 6 6-12z' fill='%23fff' stroke='%23fff'/%3E%3C/svg%3E")}
+#track section:nth-child(4){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%238cc8ff' d='M28 4a20 20 0 1 0 16 32A17 17 0 0 1 28 4z'/%3E%3C/svg%3E")}
+#track h2,#track p{width:100%;text-align:center}
+#track section:nth-child(1)>.ph{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%230a2450' d='M0 0h360v400H0z'/%3E%3Cpath stroke='%23cfe4ff' stroke-width='2.4' stroke-linecap='round' d='M40 90h0M95 50h0M150 130h0M215 70h0M300 160h0M62 190h0M258 215h0M325 95h0M180 235h0'/%3E%3Cpath fill='%23eaf3ff' d='M278 62a22 22 0 1 0 22 34 18 18 0 0 1-22-34z'/%3E%3Cpath fill='%2310356b' d='M0 310Q90 265 180 305T360 290V400H0z'/%3E%3Cpath fill='%2306183a' d='M0 365Q110 325 220 360T360 345V400H0z'/%3E%3C/svg%3E") center bottom/cover}
+#track section:nth-child(2)>.ph{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%230a2450' d='M0 0h360v400H0z'/%3E%3Cpath stroke='%23cfe4ff' stroke-width='2.4' stroke-linecap='round' d='M40 90h0M95 50h0M150 130h0M215 70h0M300 160h0M62 190h0M258 215h0M325 95h0M180 235h0'/%3E%3Cpath fill='%2310356b' d='M0 320Q120 270 240 315Q305 335 360 300V400H0z'/%3E%3Cpath fill='%2306183a' d='M0 355Q70 340 150 362Q260 390 360 340V400H0z'/%3E%3C/svg%3E") center bottom/cover}
+#track section:nth-child(3)>.ph{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%230a2450' d='M0 0h360v400H0z'/%3E%3Cpath stroke='%23cfe4ff' stroke-width='2.4' stroke-linecap='round' d='M40 90h0M95 50h0M150 130h0M215 70h0M300 160h0M62 190h0M258 215h0M325 95h0M180 235h0'/%3E%3Cpath fill='%23eaf3ff' d='M180 70l3 10 10 3-10 3-3 10-3-10-10-3 10-3z'/%3E%3Cpath fill='%2310356b' d='M0 330L85 265L150 320L235 250L360 325V400H0z'/%3E%3Cpath fill='%2306183a' d='M0 370L110 325L200 365L290 330L360 355V400H0z'/%3E%3C/svg%3E") center bottom/cover}
+#track section:nth-child(4)>.ph{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%230a2450' d='M0 0h360v400H0z'/%3E%3Cpath stroke='%23cfe4ff' stroke-width='2.4' stroke-linecap='round' d='M40 90h0M95 50h0M150 130h0M215 70h0M300 160h0M62 190h0M258 215h0M325 95h0M180 235h0'/%3E%3Ccircle cx='180' cy='330' r='55' fill='%238cc8ff' opacity='.35'/%3E%3Cpath fill='%2310356b' d='M0 325Q180 300 360 325V400H0z'/%3E%3Cpath fill='%2306183a' d='M0 360Q180 335 360 360V400H0z'/%3E%3C/svg%3E") center bottom/cover}
+nav button{min-width:0;padding:8px 2px;font-size:.78rem;line-height:1.25;overflow-wrap:anywhere}
+#count+span{max-width:150px;text-align:center;font-size:.85rem;line-height:1.35}
+nav button{flex:1 1 auto;white-space:nowrap;overflow-wrap:normal;padding:8px 4px}
+.backup{text-align:center;margin-top:16px}
+.backup textarea{display:block;width:100%;min-height:90px;margin:8px 0;padding:10px;border-radius:12px;border:1px solid #8cc8ff;background:#06183a;color:#fff;font:inherit;font-size:.85rem}
+.backup button{margin:4px}
+.backup p{margin-top:6px;color:#8cc8ff}
+#login{overflow-y:auto}
 </style>
 </head>
 <body>
+<div id="ob" role="dialog" aria-modal="true" aria-label="Welcome to MIQAAT" hidden><button id="skip">Skip</button><div id="track"><section><div class="ph"></div><h2>Track your Salah with ease</h2><p>Mark each prayer and follow your streak.</p></section><section><div class="ph"></div><h2>Your faith, your language</h2><p>Choose your menu language in Settings.</p></section><section><div class="ph"></div><h2>Find your Qibla</h2><p>Choose your place, then follow the compass.</p></section><section><div class="ph"></div><h2>Let’s make this journey meaningful</h2><p>Small steps, every day.</p></section></div><div id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button id="next">Next</button><div id="login" hidden style="margin:auto;width:100%;max-width:430px"><h1>Welcome to MIQAAT</h1><p style="color:#8cc8ff;margin:8px 24px">No account needed. Your prayers are saved on this phone.</p><button id="guest" style="width:calc(100% - 48px);margin-top:24px">Continue as guest</button><div style="padding:0 24px"><button id="soon" disabled>Sign in (coming soon)</button></div></div></div>
 <main>
 <section id="home">
   <h1>Assalamu Alaikum</h1>
@@ -135,6 +178,7 @@ nav button[aria-current]{background:rgb(255 255 255/.18);box-shadow:inset 0 1px 
 <section id="settings" class="page" hidden>
   <h1>Settings</h1>
   <p class="sub">Your progress is saved only in this browser.</p>
+  <div class="card"><div style="width:100%"><h2>Language</h2><p>Menu and main headings</p><select id="lang" aria-label="Language"></select></div></div>
   <div class="card"><div><h2>Tahajjud</h2><p>Show this optional prayer</p></div><button data-opt="Tahajjud" aria-label="Tahajjud">Off</button></div>
   <div class="card"><div><h2>Luha</h2><p>Show this optional prayer</p></div><button data-opt="Luha" aria-label="Luha">Off</button></div>
   <div class="card"><div><h2>Today</h2><p>Unmark today’s prayers</p></div><button data-clear="today">Reset</button></div>
@@ -311,6 +355,286 @@ document.addEventListener('visibilitychange',times);
 document.addEventListener('visibilitychange',render);
 setInterval(()=>{if($('date').textContent!==fmt(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))render()},60000);
 render();
+</script>
+<script>
+(()=>{
+  const g=id=>document.getElementById(id), back=document.querySelectorAll('main,nav'), t=g('track');
+  let done=false;
+  try{done=localStorage.getItem('miqaat-onboarded')==='1'}catch(e){}
+  if(done)return;
+  g('ob').hidden=false;back.forEach(x=>x.inert=true);
+  const at=()=>Math.round(t.scrollLeft/t.clientWidth);
+  const paint=()=>{const i=at();document.querySelectorAll('#pips i').forEach((p,n)=>p.classList.toggle('on',n===i));g('next').textContent=i===3?'Get Started':'Next'};
+  const login=()=>{['track','pips','next','skip'].forEach(id=>g(id).hidden=true);g('login').hidden=false;g('guest').focus()};
+  t.onscroll=paint;
+  g('next').onclick=()=>at()===3?login():t.scrollTo({left:(at()+1)*t.clientWidth,behavior:'smooth'});
+  g('skip').onclick=login;
+  g('guest').onclick=()=>{try{localStorage.setItem('miqaat-onboarded','1')}catch(e){}g('ob').hidden=true;back.forEach(x=>x.inert=false)};
+  paint();
+})();
+</script>
+<script>
+(()=>{
+// code|name|Home|Times|History|Settings|prayers today|Streak calendar
+const L=`en|English|Home|Times|History|Settings|prayers today|Streak calendar
+ar|العربية|الرئيسية|المواقيت|السجل|الإعدادات|صلوات اليوم|تقويم المداومة
+ur|اردو|ہوم|اوقات|تاریخ|ترتیبات|آج کی نمازیں|تسلسل کیلنڈر
+fa|فارسی|خانه|اوقات|تاریخچه|تنظیمات|نمازهای امروز|تقویم پیوستگی
+ps|پښتو|کور|وختونه|تاریخچه|امستنې|د نن لمونځونه|د دوام کلیزه
+ta|தமிழ்|முகப்பு|நேரங்கள்|வரலாறு|அமைப்புகள்|இன்றைய தொழுகைகள்|தொடர் நாட்காட்டி
+si|සිංහල|මුල් පිටුව|වේලාවන්|ඉතිහාසය|සැකසුම්|අද සලාතයන්|අඛණ්ඩ දින දර්ශනය
+hi|हिन्दी|होम|समय|इतिहास|सेटिंग्स|आज की नमाज़ें|सिलसिला कैलेंडर
+bn|বাংলা|হোম|সময়|ইতিহাস|সেটিংস|আজকের নামাজ|ধারাবাহিকতা ক্যালেন্ডার
+ml|മലയാളം|ഹോം|സമയം|ചരിത്രം|ക്രമീകരണം|ഇന്നത്തെ നമസ്കാരങ്ങൾ|തുടർച്ച കലണ്ടർ
+te|తెలుగు|హోమ్|సమయాలు|చరిత్ర|సెట్టింగ్‌లు|నేటి నమాజులు|వరుస క్యాలెండర్
+kn|ಕನ್ನಡ|ಮುಖಪುಟ|ಸಮಯ|ಇತಿಹಾಸ|ಸೆಟ್ಟಿಂಗ್‌ಗಳು|ಇಂದಿನ ನಮಾಝ್|ಸರಣಿ ಕ್ಯಾಲೆಂಡರ್
+mr|मराठी|मुख्यपृष्ठ|वेळा|इतिहास|सेटिंग्ज|आजच्या नमाज|सातत्य दिनदर्शिका
+gu|ગુજરાતી|હોમ|સમય|ઇતિહાસ|સેટિંગ્સ|આજની નમાઝ|સળંગ કેલેન્ડર
+pa|ਪੰਜਾਬੀ|ਮੁੱਖ|ਸਮਾਂ|ਇਤਿਹਾਸ|ਸੈਟਿੰਗਾਂ|ਅੱਜ ਦੀਆਂ ਨਮਾਜ਼ਾਂ|ਲੜੀ ਕੈਲੰਡਰ
+tr|Türkçe|Ana sayfa|Vakitler|Geçmiş|Ayarlar|bugünkü namazlar|Seri takvimi
+id|Indonesia|Beranda|Waktu|Riwayat|Pengaturan|salat hari ini|Kalender beruntun
+ms|Melayu|Utama|Waktu|Sejarah|Tetapan|solat hari ini|Kalendar berturut
+fr|Français|Accueil|Horaires|Historique|Réglages|prières du jour|Calendrier de série
+de|Deutsch|Start|Zeiten|Verlauf|Einstellungen|Gebete heute|Serienkalender
+es|Español|Inicio|Horarios|Historial|Ajustes|oraciones de hoy|Calendario de racha
+pt|Português|Início|Horários|Histórico|Ajustes|orações de hoje|Calendário de sequência
+it|Italiano|Home|Orari|Cronologia|Impostazioni|preghiere di oggi|Calendario serie
+nl|Nederlands|Home|Tijden|Geschiedenis|Instellingen|gebeden vandaag|Reekskalender
+ru|Русский|Главная|Время|История|Настройки|намазы сегодня|Календарь серии
+uk|Українська|Головна|Час|Історія|Налаштування|молитви сьогодні|Календар серії
+pl|Polski|Start|Godziny|Historia|Ustawienia|modlitwy dzisiaj|Kalendarz serii
+sv|Svenska|Hem|Tider|Historik|Inställningar|böner idag|Svitkalender
+no|Norsk|Hjem|Tider|Historikk|Innstillinger|bønner i dag|Rekkekalender
+da|Dansk|Hjem|Tider|Historik|Indstillinger|bønner i dag|Stimekalender
+fi|Suomi|Koti|Ajat|Historia|Asetukset|rukoukset tänään|Putkikalenteri
+el|Ελληνικά|Αρχική|Ώρες|Ιστορικό|Ρυθμίσεις|προσευχές σήμερα|Ημερολόγιο σερί
+ro|Română|Acasă|Ore|Istoric|Setări|rugăciuni azi|Calendar de serie
+bs|Bosanski|Početna|Vremena|Historija|Postavke|namazi danas|Kalendar niza
+sq|Shqip|Kreu|Oraret|Historiku|Cilësimet|namazet sot|Kalendari i vazhdimësisë
+az|Azərbaycan|Əsas|Vaxtlar|Tarixçə|Ayarlar|bugünkü namazlar|Seriya təqvimi
+uz|Oʻzbek|Bosh sahifa|Vaqtlar|Tarix|Sozlamalar|bugungi namozlar|Davomiylik taqvimi
+kk|Қазақ|Басты|Уақыт|Тарих|Баптаулар|бүгінгі намаздар|Тізбек күнтізбесі
+sw|Kiswahili|Nyumbani|Nyakati|Historia|Mipangilio|sala za leo|Kalenda ya mfululizo
+so|Soomaali|Hoyga|Waqtiyada|Taariikhda|Dejinta|salaadaha maanta|Jadwalka joogtaynta
+zh|中文|首页|时间|历史|设置|今日礼拜|连续打卡日历
+ja|日本語|ホーム|時刻|履歴|設定|今日の礼拝|継続カレンダー
+ko|한국어|홈|시간|기록|설정|오늘의 예배|연속 기록 달력
+th|ไทย|หน้าแรก|เวลา|ประวัติ|ตั้งค่า|ละหมาดวันนี้|ปฏิทินต่อเนื่อง
+vi|Tiếng Việt|Trang chủ|Giờ|Lịch sử|Cài đặt|lễ nguyện hôm nay|Lịch chuỗi ngày`.split('\n').map(x=>x.split('|'));
+const sel=document.getElementById('lang'), q=s=>document.querySelector(s);
+sel.innerHTML=L.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+const apply=code=>{
+  const r=L.find(x=>x[0]===code)||L[0], [c,,home,times,hist,set,today,cal]=r;
+  sel.value=c;document.documentElement.lang=c;
+  document.documentElement.dir=['ar','ur','fa','ps'].includes(c)?'rtl':'ltr';
+  [['home',home],['times',times],['history',hist],['settings',set]].forEach(([t,w])=>q(`nav [data-tab="${t}"]`).textContent=w);
+  q('#times h1').textContent=times;q('#history h1').textContent=hist;q('#settings h1').textContent=set;
+  q('#count + span').textContent=today;q('#cards + h2').textContent=cal;
+};
+sel.onchange=()=>{apply(sel.value);try{localStorage.setItem('miqaat-lang',sel.value)}catch(e){}};
+let saved='en';try{saved=localStorage.getItem('miqaat-lang')||'en'}catch(e){}
+apply(saved);
+})();
+</script>
+<script>
+(()=>{
+// English|Tamil|Sinhala|Arabic
+const D=`Tap a circle after you pray.|தொழுத பின் வட்டத்தைத் தட்டவும்.|සලාතයෙන් පසු රවුම ඔබන්න.|اضغط الدائرة بعد الصلاة.
+All five completed today. Alhamdulillah.|இன்று ஐந்தும் நிறைவேறின. அல்ஹம்துலில்லாஹ்.|අද පහම සම්පූර්ණයි. අල්හම්දුලිල්ලාහ්.|أتممت الصلوات الخمس اليوم. الحمد لله.
+prayers left today.|தொழுகைகள் மீதம்.|සලාත් ඉතිරියි.|صلوات متبقية اليوم.
+prayer left today.|தொழுகை மீதம்.|සලාතයක් ඉතිරියි.|صلاة متبقية اليوم.
+Tahajjud|தஹஜ்ஜுத்|තහජ්ජුද්|التهجد
+Luha|ளுஹா|ලුහා|الضحى
+Fajr|ஃபஜ்ர்|ෆජ්ර්|الفجر
+Sunrise|சூரிய உதயம்|හිරු උදාව|الشروق
+Dhuhr|ளுஹர்|ළුහර්|الظهر
+Asr time|அஸர் நேரம்|අසර් වේලාව|وقت العصر
+Asr|அஸர்|අසර්|العصر
+Maghrib|மஃரிப்|මග්‍රිබ්|المغرب
+Isha|இஷா|ඉෂා|العشاء
+Dawn|வைகறை|අලුයම|الفجر الصادق
+Midday|நண்பகல்|මධ්‍යහ්නය|منتصف النهار
+Afternoon|பிற்பகல்|පස්වරුව|بعد الظهر
+Just after sunset|சூரியன் மறைந்தவுடன்|හිරු බැසීමෙන් පසු|بعد الغروب
+Night|இரவு|රාත්‍රිය|الليل
+Optional, morning|உபரி, காலை|අතිරේක, උදෑසන|نافلة، صباحًا
+Optional, late night|உபரி, பின்னிரவு|අතිරේක, පාන්දර|نافلة، آخر الليل
+Optional|உபரி|අතිරේක|نافلة
+Last 7 days|கடந்த 7 நாட்கள்|පසුගිය දින 7|آخر ٧ أيام
+Blue dots are completed prayers. Tall lines are Tahajjud and Luha.|நீலப் புள்ளிகள் நிறைவேறிய தொழுகைகள். நீண்ட கோடுகள் தஹஜ்ஜுத், ளுஹா.|නිල් තිත් යනු ඉටු කළ සලාත් ය. දිග ඉරි තහජ්ජුද් සහ ලුහා ය.|النقاط الزرقاء صلوات مؤداة، والخطوط الطويلة للتهجد والضحى.
+Current streak:|தொடர்ச்சி:|අඛණ්ඩ දින:|التتابع الحالي:
+Tap a date for details.|விவரத்திற்குத் தேதியைத் தட்டவும்.|විස්තර සඳහා දිනයක් ඔබන්න.|اضغط على تاريخ للتفاصيل.
+days|நாட்கள்|දින|أيام
+day|நாள்|දිනය|يوم
+done|நிறைவு|ඉටු කළා|أُديت
+missed|தவறியது|මඟ හැරුණා|فائتة
+Today|இன்று|අද|اليوم
+Choose your city or use your location.|நகரைத் தேர்வு செய்யவும் அல்லது இருப்பிடத்தைப் பயன்படுத்தவும்.|නගරය තෝරන්න හෝ ඔබගේ ස්ථානය භාවිත කරන්න.|اختر مدينتك أو استخدم موقعك.
+Choose a city|நகரைத் தேர்வு செய்க|නගරයක් තෝරන්න|اختر مدينة
+City|நகரம்|නගරය|المدينة
+Use my location|என் இருப்பிடம்|මගේ ස්ථානය|استخدم موقعي
+Enter coordinates|ஆயத்தொலைவுகளை உள்ளிடுக|ඛණ්ඩාංක ඇතුළත් කරන්න|أدخل الإحداثيات
+Latitude|அகலாங்கு|අක්ෂාංශ|خط العرض
+Longitude|நெட்டாங்கு|දේශාංශ|خط الطول
+Show times|நேரங்களைக் காட்டு|වේලාවන් පෙන්වන්න|اعرض المواقيت
+Calculation method|கணிப்பு முறை|ගණනය කිරීමේ ක්‍රමය|طريقة الحساب
+Next prayer|அடுத்த தொழுகை|ඊළඟ සලාතය|الصلاة التالية
+Calculated times. Your local mosque may differ by a few minutes.|இவை கணிக்கப்பட்ட நேரங்கள். பள்ளிவாசல் நேரம் சில நிமிடங்கள் வேறுபடலாம்.|මේවා ගණනය කළ වේලාවන් ය. පල්ලියේ වේලාව මිනිත්තු කිහිපයකින් වෙනස් විය හැක.|مواقيت محسوبة، وقد تختلف عن مسجدك بدقائق.
+Show Qibla compass|கிப்லா திசைகாட்டி|කිබ්ලා මාලිමාව|اعرض بوصلة القبلة
+Hide Qibla compass|திசைகாட்டியை மறை|මාලිමාව සඟවන්න|أخف بوصلة القبلة
+Start compass|திசைகாட்டியைத் தொடங்கு|මාලිමාව අරඹන්න|شغّل البوصلة
+Hold the phone flat, away from metal and magnets. Move it in a figure 8 if it seems wrong.|போனைச் சமதளமாகப் பிடிக்கவும்; உலோகம், காந்தம் தவிர்க்கவும். தவறாகத் தெரிந்தால் 8 வடிவில் அசைக்கவும்.|දුරකථනය තිරස්ව තබා ලෝහ හා චුම්බක වලින් ඈත් කරන්න. වැරදි නම් 8 හැඩයට චලනය කරන්න.|أمسك الهاتف مستويًا بعيدًا عن المعادن والمغناطيس، وحرّكه على شكل 8 إن بدا خطأ.
+First choose your city or location above.|முதலில் மேலே நகரம் அல்லது இருப்பிடத்தைத் தேர்வு செய்க.|පළමුව ඉහත නගරයක් හෝ ස්ථානයක් තෝරන්න.|اختر مدينتك أو موقعك أعلاه أولًا.
+Qibla is|கிப்லா|කිබ්ලාව|القبلة
+from north.|வடக்கிலிருந்து.|උතුරේ සිට.|من الشمال.
+You are facing the Qibla.|நீங்கள் கிப்லாவை நோக்கியுள்ளீர்கள்.|ඔබ කිබ්ලාවට මුහුණලා සිටී.|أنت متجه نحو القبلة.
+Turn right.|வலப்புறம் திரும்பவும்.|දකුණට හැරෙන්න.|استدر يمينًا.
+Turn left.|இடப்புறம் திரும்பவும்.|වමට හැරෙන්න.|استدر يسارًا.
+Your progress is saved only in this browser.|பதிவுகள் இந்தச் சாதனத்தில் மட்டுமே.|ඔබගේ සටහන් මෙම උපාංගයේ පමණි.|يُحفظ تقدمك على هذا الجهاز فقط.
+Language|மொழி|භාෂාව|اللغة
+Menu and main headings|செயலியின் மொழி|යෙදුමේ භාෂාව|لغة التطبيق
+Show this optional prayer|இந்த உபரித் தொழுகையைக் காட்டு|මෙම අතිරේක සලාතය පෙන්වන්න|أظهر هذه النافلة
+Unmark today’s prayers|இன்றைய குறிகளை நீக்கு|අද සලකුණු ඉවත් කරන්න|ألغِ تحديد صلوات اليوم
+All history|முழு வரலாறு|සම්පූර්ණ ඉතිහාසය|كل السجل
+Delete every saved day|எல்லா நாட்களையும் அழி|සියලු දින මකන්න|احذف كل الأيام
+Tap to confirm|உறுதிசெய்ய தட்டவும்|තහවුරු කිරීමට ඔබන්න|اضغط للتأكيد
+Reset|மீட்டமை|යළි සකසන්න|إعادة ضبط
+Delete|அழி|මකන්න|حذف
+On|ஆன்|ක්‍රියාත්මක|تشغيل
+Off|ஆஃப்|අක්‍රිය|إيقاف`.split('\n').map(x=>x.split('|')).sort((a,b)=>b[0].length-a[0].length);
+const R=D.map(r=>[new RegExp('(?<![A-Za-z])'+r[0].replace(/[.?*+()]/g,'\\$&')+'(?![A-Za-z])','g'),r]);
+const seen=new WeakMap(), sel=document.getElementById('lang');
+const fix=n=>{
+  if(n.nodeType!==3){if(!/^(SCRIPT|STYLE)$/.test(n.nodeName))n.childNodes.forEach(fix);return}
+  let s=seen.get(n);
+  if(!s||n.nodeValue!==s.out)s={en:n.nodeValue};
+  const i={ta:1,si:2,ar:3}[sel.value];
+  s.out=i?R.reduce((t,[re,r])=>t.replace(re,r[i]),s.en):s.en;
+  seen.set(n,s);
+  if(n.nodeValue!==s.out)n.nodeValue=s.out;
+};
+const roots=document.querySelectorAll('main,nav');
+const mo=new MutationObserver(list=>list.forEach(m=>m.type==='characterData'?fix(m.target):m.addedNodes.forEach(fix)));
+roots.forEach(x=>{fix(x);mo.observe(x,{subtree:true,childList:true,characterData:true})});
+sel.addEventListener('change',()=>roots.forEach(fix));
+})();
+</script>
+<script>
+(()=>{
+  const nav=document.querySelector('nav'), tabs=[...nav.querySelectorAll('button')];
+  const fit=()=>{
+    let size=13;
+    const set=()=>tabs.forEach(b=>b.style.fontSize=size+'px');
+    set();
+    while(nav.scrollWidth>nav.clientWidth&&size>8){size-=.5;set()}
+  };
+  new MutationObserver(fit).observe(nav,{subtree:true,childList:true,characterData:true});
+  addEventListener('resize',fit);
+  if(document.fonts)document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
+<script>
+(()=>{
+  const KEYS=['siraj','siraj-on','siraj-opt','siraj-place','miqaat-lang'];
+  const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  /*pack*/
+  const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const ALL=['Fajr','Dhuhr','Asr','Maghrib','Isha','Tahajjud','Luha'];
+  const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
+  const dayNo=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+  const pack=o=>{
+    const done=JSON.parse(o.siraj||'{}'), rec=JSON.parse(o['siraj-on']||'{}'), rest={...o};
+    delete rest.siraj;delete rest['siraj-on'];
+    const nums=[...Object.keys(done),...Object.keys(rec)].map(dayNo).filter(Number.isInteger);
+    const start=nums.length?Math.min(...nums):0, end=nums.length?Math.max(...nums):-1;
+    let days='';
+    for(let n=start;n<=end;n++){
+      const t=new Date(n*864e5), k=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
+      let v=0;
+      if(done[k]){v|=512;ALL.forEach((p,i)=>{if(done[k].includes(p))v|=1<<i})}
+      if(rec[k])v|=1024|(rec[k].Tahajjud?128:0)|(rec[k].Luha?256:0);
+      days+=ABC[v>>6]+ABC[v&63];
+    }
+    return 'MIQ2.'+start+'.'+days+'.'+enc(rest);
+  };
+  const unpack=code=>{
+    const m=/^MIQ2\.(\d{1,6})\.((?:[A-Za-z0-9_-]{2})*)\.([A-Za-z0-9+\/=]+)$/.exec(code);
+    if(!m)throw 0;
+    const o=dec(m[3]), done={}, rec={};
+    for(let i=0;i<m[2].length/2;i++){
+      const v=ABC.indexOf(m[2][2*i])*64+ABC.indexOf(m[2][2*i+1]);
+      const t=new Date((+m[1]+i)*864e5), k=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
+      if(v&512)done[k]=ALL.filter((p,j)=>v&(1<<j));
+      if(v&1024)rec[k]={Tahajjud:!!(v&128),Luha:!!(v&256)};
+    }
+    o.siraj=JSON.stringify(done);o['siraj-on']=JSON.stringify(rec);
+    return 'MIQ1.'+enc(o);
+  };
+  /*endpack*/
+  const make=()=>{
+    const o={};
+    KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}});
+    try{return pack(o)}catch(e){return 'MIQ1.'+enc(o)}
+  };
+  const read=code=>{
+    code=code.replace(/\s/g,'');
+    if(code.startsWith('MIQ2.'))code=unpack(code);
+    if(!code.startsWith('MIQ1.'))throw 0;
+    const o=JSON.parse(decodeURIComponent(escape(atob(code.slice(5)))));
+    if(!isObj(o))throw 0;
+    for(const [k,v] of Object.entries(o)){
+      if(!KEYS.includes(k)||typeof v!=='string')throw 0;
+      if(k==='miqaat-lang')continue;
+      const d=JSON.parse(v);
+      if(!isObj(d))throw 0;
+      if(k==='siraj'&&!Object.values(d).every(Array.isArray))throw 0;
+      if(k==='siraj-place'&&!(isObj(d.pref)&&METHODS[d.pref.method]&&(d.place===null||(isObj(d.place)&&isFinite(d.place.lat)&&isFinite(d.place.lng)))))throw 0;
+    }
+    return o;
+  };
+  function restoreBox(el){
+    el.innerHTML='<textarea placeholder="Paste your backup code" aria-label="Backup code"></textarea><button>Restore</button><p aria-live="polite"></p>';
+    const [area,btn,msg]=el.children;
+    let ready=null;
+    area.oninput=()=>{ready=null;btn.textContent='Restore';msg.textContent=''};
+    btn.onclick=()=>{
+      if(!ready){
+        try{ready=read(area.value)}catch(e){msg.textContent='That code isn’t valid. Nothing was changed.';return}
+        btn.textContent='Tap again to replace';msg.textContent='This replaces the data on this phone.';return;
+      }
+      try{
+        KEYS.forEach(k=>k in ready?localStorage.setItem(k,ready[k]):localStorage.removeItem(k));
+        localStorage.setItem('miqaat-onboarded','1');
+        location.reload();
+      }catch(e){msg.textContent='Couldn’t restore on this phone.'}
+    };
+  }
+  const set=document.createElement('div');
+  set.className='backup';
+  set.innerHTML='<h2>Backup</h2><p>Copy your code and keep it somewhere private.</p><button>Copy backup code</button><textarea readonly hidden aria-label="Your backup code"></textarea><p aria-live="polite"></p><h2 style="margin-top:16px">Restore</h2><div></div>';
+  document.getElementById('settings').appendChild(set);
+  const [,,copy,out,note,,holder]=set.children;
+  copy.onclick=async()=>{
+    out.value=make();out.hidden=false;
+    try{await navigator.clipboard.writeText(out.value);note.textContent='Copied. Paste it somewhere safe.'}
+    catch(e){out.select();note.textContent='Press and hold the code to copy all of it.'}
+  };
+  restoreBox(holder);
+  const login=document.getElementById('login');
+  if(login){
+    const wrap=document.createElement('div');
+    wrap.className='backup';wrap.style.padding='0 24px';
+    wrap.innerHTML='<button>I have a backup code</button><div hidden></div>';
+    login.appendChild(wrap);
+    const [open,panel]=wrap.children;
+    restoreBox(panel);
+    open.onclick=()=>{panel.hidden=!panel.hidden};
+    const guest=document.getElementById('guest');
+    guest.textContent='Skip and continue';
+  }
+})();
 </script>
 </body>
 </html>
