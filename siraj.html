@@ -127,6 +127,30 @@ nav button{flex:1 1 auto;white-space:nowrap;overflow-wrap:normal;padding:8px 4px
 .backup button{margin:4px}
 .backup p{margin-top:6px;color:#8cc8ff}
 #login{overflow-y:auto}
+#cards .done button.jam{background:#0a2a75;border-color:#cfe4ff;color:#fff}
+#cal i.c{width:auto;height:auto;border:0;background:none;margin:0;font:700 .75rem/1.1 Nunito,sans-serif;font-style:normal;color:#cfe4ff}
+#cal i.c.on{color:var(--gold);background:none}
+#detail p.jam::after{content:" · Jama’ah"}
+#jamhint{text-align:center;color:var(--mute);font-size:.85rem;margin:-14px 0 16px}
+#gender{margin:auto;width:100%;text-align:center;padding:0 24px}
+#ob #sw{position:relative;width:240px;height:64px;border-radius:40px;padding:0;margin:28px auto;display:flex;background:rgb(255 255 255/.2);color:#fff}
+#sw i{position:absolute;top:6px;left:6px;width:114px;height:52px;border-radius:30px;background:#fff;transition:transform .3s}
+#sw[aria-checked=true] i{transform:translateX(114px)}
+#sw span{position:relative;flex:1;line-height:64px;font-weight:600}
+#sw[aria-checked=false] span:nth-of-type(1),#sw[aria-checked=true] span:nth-of-type(2){color:#14213d}
+#ob #gok{width:100%;background:#fff;color:#14213d}
+#ob.auth{background:#081a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 760' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23081a3d' d='M0 0h360v760H0z'/%3E%3Cpath stroke='%23dbeaff' stroke-width='2.4' stroke-linecap='round' d='M30 60h0M90 120h0M150 45h0M205 95h0M330 190h0M55 215h0M250 40h0M180 170h0M310 300h0M25 340h0M120 280h0'/%3E%3Cpath fill='%23ffe7a8' d='M292 66a26 26 0 1 0 24 40 21 21 0 0 1-24-40z'/%3E%3Cpath fill='%231b4f91' d='M0 560Q90 470 200 545T360 510V760H0z'/%3E%3Cpath fill='%23103b73' d='M0 625Q130 545 250 625T360 610V760H0z'/%3E%3Cpath fill='%23061531' d='M0 700Q100 640 210 690T360 680V760H0z'/%3E%3C/svg%3E") center bottom/cover}
+#ob.auth #login{width:calc(100% - 32px)!important;padding:28px 0 16px;border-radius:30px;background:linear-gradient(145deg,rgb(255 255 255/.18),rgb(255 255 255/.05));border:1px solid rgb(255 255 255/.3);box-shadow:inset 0 1px 1px rgb(255 255 255/.45),0 16px 40px rgb(0 0 0/.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#ob.auth #login button{border-radius:30px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.14);color:#fff;box-shadow:inset 0 1px 1px rgb(255 255 255/.4)}
+#ob.auth #login #guest{background:linear-gradient(145deg,#8cc8ff,#3d8ee8);color:#06183a}
+#ob.auth #login textarea{background:rgb(3 12 34/.6)}
+body::before{bottom:auto;height:100vh;height:100lvh;transform:translateZ(0)}
+#dial{border:4px solid #8cc8ff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 232 232' fill='none' stroke='%23cfe4ff'%3E%3Ccircle cx='116' cy='116' r='108' stroke-width='5' pathLength='360' stroke-dasharray='1 5.000' stroke-opacity='.6'/%3E%3Ccircle cx='116' cy='116' r='106' stroke-width='9' pathLength='360' stroke-dasharray='1.6 28.4' stroke-dashoffset='.8'/%3E%3Ccircle cx='116' cy='116' r='62' stroke-opacity='.25'/%3E%3Cg fill='%23cfe4ff' stroke='none' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle'%3E%3Ctext x='208' y='121'%3EE%3C/text%3E%3Ctext x='116' y='213'%3ES%3C/text%3E%3Ctext x='24' y='121'%3EW%3C/text%3E%3C/g%3E%3C/svg%3E") center/100% no-repeat,radial-gradient(circle,#14457f,#06183a 72%);box-shadow:0 0 30px rgb(61 155 255/.35),inset 0 1px 2px rgb(255 255 255/.4)}
+.n{top:16px;font-weight:700;color:#8cc8ff}
+#needle{left:calc(50% - 9px);width:18px;background:none}
+#needle::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#cfe4ff 50%,#3d9bff 50%);clip-path:polygon(50% 0,100% 100%,50% 88%,0 100%)}
+#dial::after{content:"";position:absolute;left:calc(50% - 9px);top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:#06183a;border:4px solid #8cc8ff}
+#needle b{left:-10px;top:-32px;width:38px;height:38px;font-size:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2323324a' d='M20 3l16 7-16 7-16-7z'/%3E%3Cpath fill='%23070d18' d='M4 10l16 7v20L4 30z'/%3E%3Cpath fill='%23131d30' d='M36 10l-16 7v20l16-7z'/%3E%3Cpath stroke='%23f2c96d' stroke-width='3' fill='none' d='M4 17l16 7 16-7'/%3E%3Cpath stroke='%238cc8ff' fill='none' d='M20 3l16 7v20l-16 7-16-7V10z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -536,7 +560,7 @@ sel.addEventListener('change',()=>roots.forEach(fix));
 </script>
 <script>
 (()=>{
-  const KEYS=['siraj','siraj-on','siraj-opt','siraj-place','miqaat-lang'];
+  const KEYS=['siraj','siraj-on','siraj-opt','siraj-place','miqaat-lang','miqaat-gender','miqaat-jam'];
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
   /*pack*/
   const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -546,7 +570,8 @@ sel.addEventListener('change',()=>roots.forEach(fix));
   const dayNo=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
   const pack=o=>{
     const done=JSON.parse(o.siraj||'{}'), rec=JSON.parse(o['siraj-on']||'{}'), rest={...o};
-    delete rest.siraj;delete rest['siraj-on'];
+    delete rest.siraj;delete rest['siraj-on'];delete rest['miqaat-jam'];
+    const jam=JSON.parse(o['miqaat-jam']||'{}');let js='';
     const nums=[...Object.keys(done),...Object.keys(rec)].map(dayNo).filter(Number.isInteger);
     const start=nums.length?Math.min(...nums):0, end=nums.length?Math.max(...nums):-1;
     let days='';
@@ -556,7 +581,9 @@ sel.addEventListener('change',()=>roots.forEach(fix));
       if(done[k]){v|=512;ALL.forEach((p,i)=>{if(done[k].includes(p))v|=1<<i})}
       if(rec[k])v|=1024|(rec[k].Tahajjud?128:0)|(rec[k].Luha?256:0);
       days+=ABC[v>>6]+ABC[v&63];
+      js+=ABC[(jam[k]||[]).reduce((a,p)=>a|((1<<ALL.indexOf(p))&31),0)];
     }
+    if(/[^A]/.test(js))rest.j=js;
     return 'MIQ2.'+start+'.'+days+'.'+enc(rest);
   };
   const unpack=code=>{
@@ -569,6 +596,7 @@ sel.addEventListener('change',()=>roots.forEach(fix));
       if(v&512)done[k]=ALL.filter((p,j)=>v&(1<<j));
       if(v&1024)rec[k]={Tahajjud:!!(v&128),Luha:!!(v&256)};
     }
+    if(o.j){const jam={};[...o.j].forEach((c,i)=>{const v=ABC.indexOf(c);if(v>0){const t=new Date((+m[1]+i)*864e5);jam[t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate()]=ALL.filter((p,j)=>v&(1<<j))}});o['miqaat-jam']=JSON.stringify(jam);delete o.j}
     o.siraj=JSON.stringify(done);o['siraj-on']=JSON.stringify(rec);
     return 'MIQ1.'+enc(o);
   };
@@ -586,10 +614,10 @@ sel.addEventListener('change',()=>roots.forEach(fix));
     if(!isObj(o))throw 0;
     for(const [k,v] of Object.entries(o)){
       if(!KEYS.includes(k)||typeof v!=='string')throw 0;
-      if(k==='miqaat-lang')continue;
+      if(k==='miqaat-lang'||k==='miqaat-gender')continue;
       const d=JSON.parse(v);
       if(!isObj(d))throw 0;
-      if(k==='siraj'&&!Object.values(d).every(Array.isArray))throw 0;
+      if((k==='siraj'||k==='miqaat-jam')&&!Object.values(d).every(Array.isArray))throw 0;
       if(k==='siraj-place'&&!(isObj(d.pref)&&METHODS[d.pref.method]&&(d.place===null||(isObj(d.place)&&isFinite(d.place.lat)&&isFinite(d.place.lng)))))throw 0;
     }
     return o;
@@ -605,7 +633,7 @@ sel.addEventListener('change',()=>roots.forEach(fix));
         btn.textContent='Tap again to replace';msg.textContent='This replaces the data on this phone.';return;
       }
       try{
-        KEYS.forEach(k=>k in ready?localStorage.setItem(k,ready[k]):localStorage.removeItem(k));
+        KEYS.forEach(k=>k in ready?localStorage.setItem(k,ready[k]):k!=='miqaat-gender'&&localStorage.removeItem(k));
         localStorage.setItem('miqaat-onboarded','1');
         location.reload();
       }catch(e){msg.textContent='Couldn’t restore on this phone.'}
@@ -634,6 +662,64 @@ sel.addEventListener('change',()=>roots.forEach(fix));
     const guest=document.getElementById('guest');
     guest.textContent='Skip and continue';
   }
+})();
+</script>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id), five=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  let sex='',jam={};
+  try{sex=localStorage.getItem('miqaat-gender')||'';jam=JSON.parse(localStorage.getItem('miqaat-jam'))||{}}catch(e){}
+  const keepSex=()=>{try{localStorage.setItem('miqaat-gender',sex)}catch(e){}};
+  const keepJam=()=>{try{localStorage.setItem('miqaat-jam',JSON.stringify(jam))}catch(e){}};
+  const inJam=k=>sex==='m'?(jam[k]||[]).filter(p=>(data[k]||[]).includes(p)):[];
+  const hint=document.createElement('p');hint.id='jamhint';hint.textContent='Press and hold a circle for Jama’ah at the masjid.';
+  $('msg').after(hint);
+  const decorate=()=>{
+    hint.hidden=sex!=='m';
+    const today=inJam(key(new Date()));
+    document.querySelectorAll('#cards [data-prayer]').forEach(b=>b.classList.toggle('jam',today.includes(b.dataset.prayer)));
+    const lines=document.querySelectorAll('#detail .yes, #detail .no'), picked=inJam(pick);
+    lines.forEach((p,n)=>p.classList.toggle('jam',picked.includes(five[n])));
+  };
+  ['cards','cal','detail'].forEach(id=>new MutationObserver(decorate).observe($(id),{childList:true}));
+  let timer,held=0;
+  const stop=()=>clearTimeout(timer);
+  document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-prayer]');stop();
+    if(!b||sex!=='m'||!five.includes(b.dataset.prayer))return;
+    timer=setTimeout(()=>{
+      const n=b.dataset.prayer,k=key(new Date());
+      held=Date.now();jam[k]=[...new Set([...(jam[k]||[]),n])];keepJam();
+      if((data[k]||[]).includes(n))render();else toggle(n);
+      if(navigator.vibrate)navigator.vibrate(30);
+    },550);
+  });
+  ['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,stop,true));
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-prayer]'))e.preventDefault()});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-prayer]');if(!b)return;
+    if(Date.now()-held<700){e.stopPropagation();return}
+    const n=b.dataset.prayer,k=key(new Date());
+    if((data[k]||[]).includes(n)&&jam[k]){jam[k]=jam[k].filter(x=>x!==n);keepJam()}
+  },true);
+
+  const ob=$('ob'),login=$('login');
+  const g=document.createElement('div');g.id='gender';g.hidden=true;
+  g.innerHTML='<h1>I am</h1><button id="sw" role="switch" aria-checked="false" aria-label="Female"><i></i><span>Male</span><span>Female</span></button><button id="gok">Continue</button>';
+  login.before(g);
+  let chosen=false;
+  const sw=$('sw'),tint=()=>ob.style.background=sw.getAttribute('aria-checked')==='true'?'#ad1457':'#0d47a1';
+  sw.onclick=()=>{sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');tint()};
+  $('gok').onclick=()=>{
+    sex=sw.getAttribute('aria-checked')==='true'?'f':'m';keepSex();chosen=true;
+    g.hidden=true;ob.style.background='';login.hidden=false;render();decorate();
+  };
+  new MutationObserver(()=>{
+    if(login.hidden)return;
+    if(!chosen){login.hidden=true;g.hidden=false;ob.classList.remove('auth');tint()}
+    else ob.classList.add('auth');
+  }).observe(login,{attributes:true,attributeFilter:['hidden']});
+  decorate();
 })();
 </script>
 </body>
